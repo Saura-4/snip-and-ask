@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090909" />
+  <title>Snip &amp; Ask — AI Screen Assistant for Chrome</title>
+  <meta name="description" content="Capture any region or text on your screen for AI answers in Chrome without switching tabs. Start free with Guest Mode or BYOK, or unlock curated models with a one-time $5 Managed Key." />
+  <link rel="canonical" href="https://sauravchourasia.me/snip-and-ask/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sauravchourasia.me/snip-and-ask/" />
+  <meta property="og:title" content="Snip &amp; Ask — AI Screen Assistant for Chrome" />
+  <meta property="og:description" content="Capture any region or text on your screen for AI answers without switching tabs." />
+  <meta property="og:image" content="https://sauravchourasia.me/snip-and-ask/assets/promo/promo-marquee-1400x560.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Snip &amp; Ask — AI Screen Assistant for Chrome" />
+  <meta name="twitter:description" content="Capture any region or text on your screen for AI answers without switching tabs." />
+  <meta name="twitter:image" content="https://sauravchourasia.me/snip-and-ask/assets/promo/promo-marquee-1400x560.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/snipask/snipask.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="128x128" href="./assets/icons/icon-128.png" />
+  <link rel="stylesheet" href="./snip-and-ask.css?v=4" />
+</head>
+<body>
+
+  <a href="#main" class="skip-link visually-hidden">Skip to content</a>
+
+  <header class="sa-header">
+    <div class="sa-container sa-header-inner">
+      <a href="./index.html" class="sa-brand">
+        <span class="sa-brand-mark" aria-hidden="true">
+          <img src="./assets/logos/snipask/snipask.svg" alt="" width="48" height="48" />
+        </span>
+        <span class="sa-brand-name">Snip &amp; Ask</span>
+      </a>
+
+      <div class="sa-nav-wrap">
+        <nav class="sa-nav" id="saNav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#preview">Preview</a>
+          <a href="#pricing">Managed Keys</a>
+          <a href="#policies">Policies</a>
+          <a href="#contact">Support</a>
+          <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-nav-cta">Add to Chrome</a>
+        </nav>
+
+        <button type="button" class="sa-menu-btn" id="saMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="saNav">
+          <svg class="sa-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="sa-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="6" y1="18" x2="18" y2="6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="sa-hero">
+      <div class="sa-container sa-hero-grid">
+        <div>
+          <p class="sa-eyebrow">Chrome Extension &middot; On-Page Screen AI</p>
+          <h1>Snip anything on screen. Ask AI <span class="sa-hero-accent">on the page.</span></h1>
+          <p class="sa-hero-desc">
+            Capture any region, diagram, code block, or text in Chrome and get answers right inside your current tab.
+            Start free with Guest Mode or your own API key, or activate a one-time Managed Key in seconds.
+          </p>
+          <div class="sa-hero-actions">
+            <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn-primary">
+              <svg viewBox="0 0 128 128" aria-hidden="true">
+                <defs>
+                  <mask id="heroPivotCutout">
+                    <rect width="128" height="128" fill="#ffffff" />
+                    <circle cx="64" cy="80" r="3.6" fill="#000000" />
+                  </mask>
+                </defs>
+                <g fill="currentColor" mask="url(#heroPivotCutout)">
+                  <path d="M 28,20 C 29,34 36,48 56,82 L 66,73 L 28,20 Z" />
+                  <path fill-rule="evenodd" d="M 62,84 L 72,77 C 77,85 80,91 86,93 A 17.5,17.5 0 1,1 78.5,109 C 78.5,102 74,94 62,84 Z M 95,99 A 10,10 0 1,0 95,119 A 10,10 0 1,0 95,99 Z" />
+                  <path fill-rule="evenodd" d="M 66,84 L 56,77 C 51,85 48,91 42,93 A 17.5,17.5 0 1,0 49.5,109 C 49.5,102 54,94 66,84 Z M 33,99 A 10,10 0 1,0 33,119 A 10,10 0 1,0 33,99 Z" />
+                  <path d="M 105,1 L 64,50 L 77,50 L 56,77 L 66,84 L 101,38 L 87,38 Z" />
+                </g>
+              </svg>
+              Install on Chrome Web Store
+            </a>
+            <a href="#pricing" class="sa-btn sa-btn-secondary">
+              Get Managed Key ($5)
+            </a>
+            <a href="https://github.com/Saura-4/Snip-Ask-Chrome-Extension" target="_blank" rel="noopener noreferrer" class="sa-link-pill">
+              GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            </a>
+            <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener noreferrer" class="sa-link-pill">
+              Discord
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            </a>
+          </div>
+          <div class="sa-hero-meta">
+            <span class="sa-hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              No account required
+            </span>
+            <span class="sa-hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              Guest Mode, BYOK, or Managed Keys
+            </span>
+            <span class="sa-hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+              Pay-as-you-go, zero subscriptions
+            </span>
+          </div>
+        </div>
+
+        <figure class="sa-hero-media">
+          <div class="sa-window-bar" aria-hidden="true">
+            <span class="sa-window-dots"><span></span><span></span><span></span></span>
+            <span class="sa-window-title">Snip &amp; Ask in Chrome</span>
+          </div>
+          <video
+            autoplay
+            loop
+            muted
+            playsinline
+            width="1544"
+            height="1012"
+            aria-hidden="true"
+          >
+            <source src="./assets/snip_and_ask_video_and_gif/snip_and_ask_video.mp4" type="video/mp4" />
+          </video>
+          <figcaption class="visually-hidden">Walkthrough video showing Snip &amp; Ask capturing a region on screen and answering inline inside Chrome.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sa-providers-strip" aria-label="Supported AI providers">
+      <div class="sa-container sa-providers-inner">
+        <p class="sa-providers-label">Use Managed Keys or connect your own keys (BYOK) &amp; local models</p>
+        <ul class="sa-providers-row" id="providersStripList"></ul>
+      </div>
+    </section>
+
+    <section id="features" class="sa-section sa-section-alt">
+      <div class="sa-container">
+        <div class="sa-section-head">
+          <span class="sa-section-kicker">Core Features</span>
+          <h2>Built to work right on the page</h2>
+          <p>No tab switching, no account required, and one-click snip across webpages, PDFs, and videos.</p>
+        </div>
+
+        <div class="sa-features-grid">
+          <article class="sa-card sa-feature-card sa-feature-card--wide">
+            <div class="sa-feature-intro">
+              <div class="sa-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <h3>Auto Mode</h3>
+              <p>Runs local OCR first to detect clean text, then automatically chains across models and providers if one fails or hits a rate limit.</p>
+            </div>
+
+            <div class="sa-flow-diagram" aria-label="Auto Mode fallback routing: Snip goes to Local OCR (WASM), then splits into Text chain (Provider 1 M1 to M2 then Provider 2) for high OCR confidence, or Vision chain (Provider 1 M1 to M2 then Provider 2) for low OCR confidence on diagrams and UI">
+              <div class="sa-flow-entry">
+                <span class="sa-flow-node">Snip</span>
+                <svg class="sa-flow-arrow sa-flow-entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                <span class="sa-flow-node sa-flow-node--ocr">Local OCR (WASM)</span>
+              </div>
+
+              <svg class="sa-flow-fork" viewBox="0 0 28 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M 0 50 L 9 50 C 17 50, 12 24, 22 24 L 28 24" vector-effect="non-scaling-stroke" />
+                <path d="M 0 50 L 9 50 C 17 50, 12 76, 22 76 L 28 76" vector-effect="non-scaling-stroke" />
+              </svg>
+
+              <div class="sa-flow-tracks">
+                <div class="sa-flow-track sa-flow-track--text">
+                  <span class="sa-flow-track-cond">High OCR confidence</span>
+                  <div class="sa-flow-track-chain">
+                    <span class="sa-flow-chain-label">Text chain:</span>
+                    <span class="sa-flow-chip sa-flow-chip--text">Provider 1 (M1 &rarr; M2)</span>
+                    <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                    <span class="sa-flow-chip">Provider 2</span>
+                  </div>
+                </div>
+
+                <div class="sa-flow-track sa-flow-track--vision">
+                  <span class="sa-flow-track-cond">Low OCR confidence (diagrams/UI)</span>
+                  <div class="sa-flow-track-chain">
+                    <span class="sa-flow-chain-label">Vision chain:</span>
+                    <span class="sa-flow-chip sa-flow-chip--vision">Provider 1 (M1 &rarr; M2)</span>
+                    <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                    <span class="sa-flow-chip">Provider 2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="sa-card sa-feature-card">
+            <div class="sa-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </div>
+            <h3>Compare Mode</h3>
+            <p>Run multiple AI models side by side on the same capture to compare reasoning, formatting, and answers in parallel.</p>
+          </article>
+
+          <article class="sa-card sa-feature-card">
+            <div class="sa-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M15 3v18" />
+              </svg>
+            </div>
+            <h3>Floating Overlay &amp; Side Panel</h3>
+            <p>Read answers in a draggable in-page chat window without switching tabs, or dock conversations into Chrome&rsquo;s Side Panel.</p>
+          </article>
+
+          <article class="sa-card sa-feature-card">
+            <div class="sa-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Local OCR &amp; Privacy</h3>
+            <p>Text recognition runs locally inside Chrome with no account required, and your BYOK keys stay in local extension storage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" class="sa-section">
+      <div class="sa-container">
+        <div class="sa-section-head">
+          <span class="sa-section-kicker">Interactive Preview</span>
+          <h2>Try the real extension Popup &amp; Settings</h2>
+          <p>Both panels below run the actual extension UI synced in memory&mdash;toggle a provider, enable/disable models, or add a custom mode on the right to see the Popup update live.</p>
+        </div>
+
+        <div class="sa-preview-frames">
+          <div class="sa-frame-card">
+            <div class="sa-frame-head">
+              <span class="sa-frame-title">Extension Popup</span>
+              <span class="sa-frame-hint">Main view &amp; API Keys</span>
+            </div>
+            <iframe
+              id="previewPopupFrame"
+              class="sa-preview-iframe"
+              src="./preview/src/popup/popup.html?view=popup"
+              title="Snip & Ask Chrome extension popup"
+            ></iframe>
+          </div>
+
+          <div class="sa-frame-card">
+            <div class="sa-frame-head">
+              <span class="sa-frame-title">Extension Settings</span>
+              <span class="sa-frame-hint">Providers, Models &amp; Modes</span>
+            </div>
+            <iframe
+              id="previewSettingsFrame"
+              class="sa-preview-iframe"
+              src="./preview/src/popup/popup.html?view=settings"
+              title="Snip & Ask Chrome extension settings"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="sa-section sa-section-alt">
+      <div class="sa-container">
+        <div class="sa-section-head">
+          <span class="sa-section-kicker">Pricing &amp; Managed Keys</span>
+          <h2>Simple access &mdash; free or pay-as-you-go</h2>
+          <p>
+            No subscriptions and no lock-in. With Managed Keys, you get a license key right after checkout, paste it
+            into the Snip &amp; Ask extension settings, and start using AI immediately without setting up your own API keys.
+          </p>
+        </div>
+
+        <div class="sa-pricing-grid">
+
+          <article class="sa-card sa-pricing-card">
+            <div class="sa-pricing-head">
+              <div>
+                <h3>Free</h3>
+                <p class="sa-pricing-sub">Guest Mode &amp; Bring Your Own Key</p>
+              </div>
+              <span class="sa-badge sa-badge-muted">Free forever</span>
+            </div>
+
+            <div class="sa-price-row">
+              <span class="sa-price">$0</span>
+              <span class="sa-price-period">no card required</span>
+            </div>
+
+            <ul class="sa-feature-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Daily Guest Mode allowance to try Snip &amp; Ask right away</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Unlimited BYOK across supported providers (Groq, Gemini, OpenAI, OpenRouter, Ollama &amp; more)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Local OCR, floating chat, Side Panel, and Compare Mode included</span>
+              </li>
+            </ul>
+
+            <div class="sa-pricing-cta">
+              <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn-secondary sa-btn-full">
+                Install Free
+              </a>
+            </div>
+          </article>
+
+          <article class="sa-card sa-pricing-card sa-pricing-card--featured">
+            <div class="sa-pricing-head">
+              <div>
+                <h3>Managed Keys</h3>
+                <p class="sa-pricing-sub">Prepaid AI balance &mdash; zero API setup</p>
+              </div>
+              <span class="sa-badge sa-badge-accent">No subscription</span>
+            </div>
+
+            <div class="sa-price-row">
+              <span class="sa-price">$5</span>
+              <span class="sa-price-period">one-time pack</span>
+            </div>
+
+            <ul class="sa-feature-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Get a license key after checkout, paste it into Snip &amp; Ask settings, and start using AI immediately without creating provider accounts</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Unlocks a curated set of fast and flagship vision and text models directly inside the extension&rsquo;s model selector, with the lineup updating over time</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Pay-as-you-go balance deducted by actual token usage &mdash; no auto-renewal, no expiry</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Instant license key delivery via confirmation email and billing portal</span>
+              </li>
+            </ul>
+
+            <div class="sa-pricing-cta">
+              <button type="button" id="buyCreditKeyBtn" class="sa-btn sa-btn-primary sa-btn-full" aria-expanded="false" aria-controls="checkoutFallback">
+                Buy $5 Managed Key
+              </button>
+              <div id="checkoutFallback" class="sa-checkout-fallback" role="status" hidden></div>
+              <p class="sa-trust-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Secure checkout and billing powered by Dodo Payments.</span>
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="sa-security-notice" role="note" aria-label="Privacy and secure routing disclosure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <div>
+            <h3>Privacy &amp; Secure Routing</h3>
+            <p>
+              Managed Key requests are routed securely through the Snip &amp; Ask backend to AI providers and are never
+              stored on our servers. Your license key is kept in local extension storage and stored on the backend only
+              as a SHA-256 hash for balance and rate-limit enforcement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies" class="sa-section">
+      <div class="sa-container">
+        <div class="sa-section-head">
+          <span class="sa-section-kicker">Policies &amp; Support</span>
+          <h2>Transparent terms and direct support</h2>
+          <p>Everything you need to know about refunds, privacy, and getting help.</p>
+        </div>
+
+        <div class="sa-legal-grid">
+
+          <article id="refund-policy" class="sa-card sa-legal-card">
+            <h3>Refund Policy</h3>
+            <p>
+              Full refund within 7 days of purchase if the license key is unused (0 requests made). Partially used or
+              depleted credit packs are non-refundable.
+            </p>
+            <p>
+              To request a refund, email
+              <a href="mailto:saurav04042004@gmail.com?subject=Snip%20%26%20Ask%20Refund%20Request" class="sa-inline-link">saurav04042004@gmail.com</a>
+              with your order ID.
+            </p>
+          </article>
+
+          <article id="terms" class="sa-card sa-legal-card">
+            <h3>Terms of Service</h3>
+            <p>
+              Managed Keys provide a prepaid, one-time AI usage balance for the Snip &amp; Ask Chrome extension with no
+              recurring charges.
+            </p>
+            <p>
+              Keys are intended for personal use; automated scraping or abuse may result in key revocation. Model
+              availability and response times depend on upstream AI providers.
+            </p>
+          </article>
+
+          <article id="privacy" class="sa-card sa-legal-card">
+            <h3>Privacy Policy</h3>
+            <p>
+              Snip &amp; Ask requires no user account or login. Screenshots and text are processed only when you ask a
+              question; Managed Key requests are routed securely through the Snip &amp; Ask backend to AI providers and
+              are never stored.
+            </p>
+            <p>
+              Keys stay locally in <code>chrome.storage.local</code> and are stored only as SHA-256 hashes on our
+              Cloudflare Worker for balance and rate-limit accounting. Checkout and tax compliance are handled by Dodo
+              Payments as Merchant of Record.
+            </p>
+            <p>
+              <a href="https://github.com/Saura-4/Snip-Ask-Chrome-Extension/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer" class="sa-inline-link">
+                Read full PRIVACY_POLICY.md &#8599;
+              </a>
+            </p>
+          </article>
+
+          <article id="contact" class="sa-card sa-legal-card">
+            <h3>Contact &amp; Support</h3>
+            <p>
+              Need help activating your license key, recovering a receipt, or reporting an issue? Reach out by email or
+              join the Discord community.
+            </p>
+            <div class="sa-contact-links">
+              <a href="mailto:saurav04042004@gmail.com" class="sa-chip-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                saurav04042004@gmail.com
+              </a>
+              <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener noreferrer" class="sa-chip-link">
+                Discord Community
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sa-footer">
+    <div class="sa-container sa-footer-inner">
+      <div class="sa-footer-meta">
+        <p class="sa-footer-brand">Snip &amp; Ask &middot; <span id="year"></span></p>
+        <p class="sa-footer-sub">Secure checkout and billing powered by Dodo Payments.</p>
+        <p class="sa-footer-sub sa-footer-built">Built by <a href="https://sauravchourasia.me/">Saurav Chourasia</a></p>
+      </div>
+
+      <nav class="sa-footer-nav" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#refund-policy">Refund Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./extension-sync-data.js" defer></script>
+  <script src="./snip-and-ask.js?v=6" defer></script>
+</body>
+</html>
