@@ -804,6 +804,10 @@ option {
     flex-shrink: 0;
 }
 
+.footer-action-btn svg {
+    stroke-width: 2;
+}
+
 .footer-action-btn:hover {
     background: var(--surface-bg-hover);
     border-color: var(--surface-border-hover);

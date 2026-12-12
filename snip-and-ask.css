@@ -779,6 +779,75 @@
     min-inline-size: 0;
   }
 
+  .sa-auto-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .sa-segmented-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: var(--sa-radius-pill);
+    background: #141414;
+    border: 1px solid var(--sa-border-strong);
+    max-inline-size: 100%;
+  }
+
+  .sa-segmented-tab {
+    position: relative;
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--sa-text-muted);
+    font-family: var(--sa-font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.34rem 0.75rem;
+    border-radius: var(--sa-radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--sa-transition-fast), background-color var(--sa-transition-fast), border-color var(--sa-transition-fast);
+  }
+
+  .sa-segmented-tab:hover {
+    color: var(--sa-text-primary);
+  }
+
+  .sa-segmented-tab:focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+  }
+
+  .sa-segmented-tab[aria-selected="true"] {
+    background: var(--sa-accent-dim);
+    border-color: var(--sa-border-accent);
+    color: var(--sa-accent-soft);
+  }
+
+  .sa-segmented-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.65rem;
+    inset-block-end: 0.14rem;
+    border-block-end: 2px solid var(--sa-accent);
+    border-radius: 1px;
+  }
+
+  .sa-auto-desc-wrap {
+    min-inline-size: 0;
+  }
+
+  .sa-flow-panels {
+    container: auto-flow / inline-size;
+    min-inline-size: 0;
+  }
+
   .sa-feature-icon {
     display: inline-flex;
     align-items: center;
@@ -808,19 +877,45 @@
 
   /* Auto Mode horizontal 2-track fallback flow diagram */
   .sa-flow-diagram {
-    container: auto-flow / inline-size;
     min-inline-size: 0;
-    padding: 0.875rem 1rem;
+    padding: 0.875rem 1rem 0.75rem;
     border-radius: var(--sa-radius-lg);
     background: var(--sa-surface-field);
     border: 1px solid var(--sa-border-default);
     display: grid;
     grid-template-columns: auto 1.75rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    row-gap: 0.65rem;
     align-items: center;
     font-family: var(--sa-font-mono);
     font-size: 0.72rem;
     line-height: 1.35;
     color: var(--sa-text-secondary);
+  }
+
+  .sa-flow-diagram[hidden] {
+    display: none;
+  }
+
+  .sa-flow-diagram:focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+  }
+
+  .sa-flow-node--worker {
+    border-color: var(--sa-border-strong);
+    background: var(--sa-surface-raised);
+    color: var(--sa-text-soft);
+  }
+
+  .sa-feature-card p.sa-flow-caption {
+    grid-column: 1 / -1;
+    padding-block-start: 0.55rem;
+    border-block-start: 1px solid var(--sa-border-subtle);
+    font-family: var(--sa-font-sans);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--sa-text-muted);
   }
 
   .sa-flow-entry {
@@ -940,9 +1035,19 @@
     color: var(--sa-success-text);
   }
 
+  @container auto-feature (inline-size >= 820px) {
+    .sa-auto-desc-wrap {
+      min-block-size: 5.5rem;
+    }
+
+    .sa-flow-diagram {
+      min-block-size: 13.75rem;
+    }
+  }
+
   @container auto-feature (inline-size < 820px) {
     .sa-feature-intro,
-    .sa-flow-diagram {
+    .sa-flow-panels {
       grid-column: 1 / -1;
     }
   }
@@ -950,6 +1055,7 @@
   @container auto-flow (inline-size < 520px) {
     .sa-flow-diagram {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
       gap: 0.65rem;
       padding: 0.75rem;
     }
@@ -970,6 +1076,13 @@
 
     .sa-flow-tracks {
       grid-template-rows: auto;
+    }
+  }
+
+  @container auto-flow (inline-size < 360px) {
+    .sa-flow-chip {
+      white-space: normal;
+      max-inline-size: 100%;
     }
   }
 
@@ -1180,6 +1293,93 @@
     font-size: 0.875rem;
     color: var(--sa-text-secondary);
     max-inline-size: 75ch;
+  }
+
+  /* Two-column Expandable Notices */
+  .sa-notices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+    margin-block-start: 1.5rem;
+  }
+
+  .sa-notice-disclosure {
+    display: block;
+    margin-block-start: 0;
+    padding: 0;
+  }
+
+  .sa-notice-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.9375rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    border-radius: inherit;
+    transition: background-color var(--sa-transition-fast);
+  }
+
+  .sa-notice-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sa-notice-summary:hover {
+    background: rgba(76, 175, 80, 0.08);
+  }
+
+  .sa-notice-summary:focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: -2px;
+  }
+
+  .sa-notice-summary svg {
+    margin-block-start: 0;
+  }
+
+  .sa-notice-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #a5d6a7;
+  }
+
+  .sa-notice-summary .sa-notice-chevron {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: #a5d6a7;
+    opacity: 0.85;
+    rotate: -90deg;
+  }
+
+  .sa-notice-disclosure[open] > .sa-notice-summary .sa-notice-chevron {
+    rotate: 0deg;
+  }
+
+  .sa-notice-body {
+    padding: 0 1.25rem 1rem 3.125rem;
+  }
+
+  .sa-notice-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .sa-notice-disclosure:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sa-notice-summary .sa-notice-chevron {
+      transition: rotate var(--sa-transition-fast);
+    }
+
+    .sa-notice-disclosure::details-content {
+      transition: block-size 0.25s ease, content-visibility 0.25s ease;
+      transition-behavior: allow-discrete;
+    }
   }
 
   /* Legal & Support Grid */
@@ -1527,6 +1727,7 @@
   .sa-hero-grid,
   .sa-features-grid,
   .sa-pricing-grid,
+  .sa-notices-grid,
   .sa-legal-grid {
     grid-template-columns: 1fr;
   }

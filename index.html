@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#090909" />
   <title>Snip &amp; Ask — AI Screen Assistant for Chrome</title>
-  <meta name="description" content="Capture any region or text on your screen for AI answers in Chrome without switching tabs. Start free with Guest Mode or BYOK, or unlock curated models with a one-time $5 Managed Key." />
+  <meta name="description" content="Snip any region, diagram, code block, or PDF in Chrome for instant AI answers or local text extraction. No login required — try Guest Mode, Bring Your Own Key (BYOK), or a one-time $5 Snip &amp; Ask Key." />
   <link rel="canonical" href="https://sauravchourasia.me/snip-and-ask/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sauravchourasia.me/snip-and-ask/" />
@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/logos/snipask/snipask.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/icon-32.png" />
   <link rel="icon" type="image/png" sizes="128x128" href="./assets/icons/icon-128.png" />
-  <link rel="stylesheet" href="./snip-and-ask.css?v=4" />
+  <link rel="stylesheet" href="./snip-and-ask.css?v=6" />
 </head>
 <body>
 
@@ -39,7 +39,7 @@
         <nav class="sa-nav" id="saNav" aria-label="Primary">
           <a href="#features">Features</a>
           <a href="#preview">Preview</a>
-          <a href="#pricing">Managed Keys</a>
+          <a href="#pricing">Pricing</a>
           <a href="#policies">Policies</a>
           <a href="#contact">Support</a>
           <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-nav-cta">Add to Chrome</a>
@@ -65,11 +65,12 @@
     <section class="sa-hero">
       <div class="sa-container sa-hero-grid">
         <div>
-          <p class="sa-eyebrow">Chrome Extension &middot; On-Page Screen AI</p>
+          <p class="sa-eyebrow">Chrome Extension &middot; Open Source</p>
           <h1>Snip anything on screen. Ask AI <span class="sa-hero-accent">on the page.</span></h1>
           <p class="sa-hero-desc">
-            Capture any region, diagram, code block, or text in Chrome and get answers right inside your current tab.
-            Start free with Guest Mode or your own API key, or activate a one-time Managed Key in seconds.
+            Drag over any code block, diagram, PDF, or video frame in Chrome to ask AI or extract text right on the
+            page &mdash; no tab switching, no accounts, and no login walls. Try Guest Mode, plug in your own API keys
+            (BYOK), or grab a one-time $5 Snip &amp; Ask Key.
           </p>
           <div class="sa-hero-actions">
             <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn-primary">
@@ -90,7 +91,7 @@
               Install on Chrome Web Store
             </a>
             <a href="#pricing" class="sa-btn sa-btn-secondary">
-              Get Managed Key ($5)
+              Get Snip &amp; Ask Key ($5)
             </a>
             <a href="https://github.com/Saura-4/Snip-Ask-Chrome-Extension" target="_blank" rel="noopener noreferrer" class="sa-link-pill">
               GitHub
@@ -104,15 +105,15 @@
           <div class="sa-hero-meta">
             <span class="sa-hero-meta-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-              No account required
+              No login or account
             </span>
             <span class="sa-hero-meta-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-              Guest Mode, BYOK, or Managed Keys
+              Guest Mode, BYOK, or Snip &amp; Ask Key
             </span>
             <span class="sa-hero-meta-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-              Pay-as-you-go, zero subscriptions
+              One-time $5 pack, no subscription
             </span>
           </div>
         </div>
@@ -140,7 +141,7 @@
 
     <section class="sa-providers-strip" aria-label="Supported AI providers">
       <div class="sa-container sa-providers-inner">
-        <p class="sa-providers-label">Use Managed Keys or connect your own keys (BYOK) &amp; local models</p>
+        <p class="sa-providers-label">Works with a Snip &amp; Ask Key, Bring Your Own Key (BYOK), or local Ollama</p>
         <ul class="sa-providers-row" id="providersStripList"></ul>
       </div>
     </section>
@@ -149,8 +150,8 @@
       <div class="sa-container">
         <div class="sa-section-head">
           <span class="sa-section-kicker">Core Features</span>
-          <h2>Built to work right on the page</h2>
-          <p>No tab switching, no account required, and one-click snip across webpages, PDFs, and videos.</p>
+          <h2>Everything stays in your current tab</h2>
+          <p>No login popups, no tab switching &mdash; works across webpages, PDFs, and paused videos.</p>
         </div>
 
         <div class="sa-features-grid">
@@ -161,42 +162,129 @@
                   <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
               </div>
-              <h3>Auto Mode</h3>
-              <p>Runs local OCR first to detect clean text, then automatically chains across models and providers if one fails or hits a rate limit.</p>
+              <div class="sa-auto-header">
+                <h3>Auto Mode</h3>
+                <div class="sa-segmented-toggle" role="tablist" aria-label="Auto Mode routing mode">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="autoModeTabByok"
+                    class="sa-segmented-tab"
+                    aria-selected="true"
+                    tabindex="0"
+                    data-auto-mode="byok"
+                  >BYOK Auto</button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="autoModeTabGuest"
+                    class="sa-segmented-tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-auto-mode="guest"
+                  >Guest Auto</button>
+                </div>
+              </div>
+              <div class="sa-auto-desc-wrap">
+                <p data-auto-desc="byok">
+                  Runs local OCR in Chrome first, then routes directly from your browser across your enabled providers
+                  &mdash; prioritizing local Ollama and free-tier keys before paid providers, automatically skipping
+                  offline hosts or rate-limited models.
+                </p>
+                <p data-auto-desc="guest" hidden>
+                  No login and no API key needed. Runs local OCR first, then routes through the Cloudflare Worker
+                  &mdash; rotating across shared free-tier models so a single rate-limited model doesn&rsquo;t slow you down.
+                </p>
+              </div>
             </div>
 
-            <div class="sa-flow-diagram" aria-label="Auto Mode fallback routing: Snip goes to Local OCR (WASM), then splits into Text chain (Provider 1 M1 to M2 then Provider 2) for high OCR confidence, or Vision chain (Provider 1 M1 to M2 then Provider 2) for low OCR confidence on diagrams and UI">
-              <div class="sa-flow-entry">
-                <span class="sa-flow-node">Snip</span>
-                <svg class="sa-flow-arrow sa-flow-entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                <span class="sa-flow-node sa-flow-node--ocr">Local OCR (WASM)</span>
+            <div class="sa-flow-panels">
+              <div
+                class="sa-flow-diagram"
+                role="tabpanel"
+                aria-labelledby="autoModeTabByok"
+                tabindex="0"
+                data-auto-panel="byok"
+              >
+                <div class="sa-flow-entry">
+                  <span class="sa-flow-node">Snip</span>
+                  <svg class="sa-flow-arrow sa-flow-entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                  <span class="sa-flow-node sa-flow-node--ocr">Local OCR (WASM)</span>
+                </div>
+
+                <svg class="sa-flow-fork" viewBox="0 0 28 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M 0 50 L 9 50 C 17 50, 12 24, 22 24 L 28 24" vector-effect="non-scaling-stroke" />
+                  <path d="M 0 50 L 9 50 C 17 50, 12 76, 22 76 L 28 76" vector-effect="non-scaling-stroke" />
+                </svg>
+
+                <div class="sa-flow-tracks">
+                  <div class="sa-flow-track sa-flow-track--text">
+                    <span class="sa-flow-track-cond">High OCR confidence (Text chain)</span>
+                    <div class="sa-flow-track-chain">
+                      <span class="sa-flow-chip sa-flow-chip--text">Ollama (Local)</span>
+                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                      <span class="sa-flow-chip sa-flow-chip--text">Free-tier BYOK</span>
+                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                      <span class="sa-flow-chip">Paid BYOK / Snip &amp; Ask Key</span>
+                    </div>
+                  </div>
+
+                  <div class="sa-flow-track sa-flow-track--vision">
+                    <span class="sa-flow-track-cond">Low OCR confidence &mdash; diagrams/UI (Vision chain)</span>
+                    <div class="sa-flow-track-chain">
+                      <span class="sa-flow-chip sa-flow-chip--vision">Local / Free Vision</span>
+                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                      <span class="sa-flow-chip">Paid Vision</span>
+                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                      <span class="sa-flow-chip">OCR fallback</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="sa-flow-caption">Direct browser &rarr; provider &middot; skips 429s, bad keys &amp; offline Ollama</p>
               </div>
 
-              <svg class="sa-flow-fork" viewBox="0 0 28 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <path d="M 0 50 L 9 50 C 17 50, 12 24, 22 24 L 28 24" vector-effect="non-scaling-stroke" />
-                <path d="M 0 50 L 9 50 C 17 50, 12 76, 22 76 L 28 76" vector-effect="non-scaling-stroke" />
-              </svg>
+              <div
+                class="sa-flow-diagram"
+                role="tabpanel"
+                aria-labelledby="autoModeTabGuest"
+                data-auto-panel="guest"
+                hidden
+              >
+                <div class="sa-flow-entry">
+                  <span class="sa-flow-node">Snip</span>
+                  <svg class="sa-flow-arrow sa-flow-entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                  <span class="sa-flow-node sa-flow-node--ocr">Local OCR (WASM)</span>
+                  <svg class="sa-flow-arrow sa-flow-entry-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                  <span class="sa-flow-node sa-flow-node--worker">Cloudflare Worker</span>
+                </div>
 
-              <div class="sa-flow-tracks">
-                <div class="sa-flow-track sa-flow-track--text">
-                  <span class="sa-flow-track-cond">High OCR confidence</span>
-                  <div class="sa-flow-track-chain">
-                    <span class="sa-flow-chain-label">Text chain:</span>
-                    <span class="sa-flow-chip sa-flow-chip--text">Provider 1 (M1 &rarr; M2)</span>
-                    <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                    <span class="sa-flow-chip">Provider 2</span>
+                <svg class="sa-flow-fork" viewBox="0 0 28 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M 0 50 L 9 50 C 17 50, 12 24, 22 24 L 28 24" vector-effect="non-scaling-stroke" />
+                  <path d="M 0 50 L 9 50 C 17 50, 12 76, 22 76 L 28 76" vector-effect="non-scaling-stroke" />
+                </svg>
+
+                <div class="sa-flow-tracks">
+                  <div class="sa-flow-track sa-flow-track--text">
+                    <span class="sa-flow-track-cond">High OCR confidence (Text chain)</span>
+                    <div class="sa-flow-track-chain">
+                      <span class="sa-flow-chip sa-flow-chip--text">Rotated Text Models</span>
+                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                      <span class="sa-flow-chip">Vision fallback</span>
+                    </div>
+                  </div>
+
+                  <div class="sa-flow-track sa-flow-track--vision">
+                    <span class="sa-flow-track-cond">Low OCR confidence &mdash; diagrams/UI (Vision chain)</span>
+                    <div class="sa-flow-track-chain">
+                      <span class="sa-flow-chip sa-flow-chip--vision">Rotated Vision Models</span>
+                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                      <span class="sa-flow-chip">Backup Provider</span>
+                    </div>
                   </div>
                 </div>
 
-                <div class="sa-flow-track sa-flow-track--vision">
-                  <span class="sa-flow-track-cond">Low OCR confidence (diagrams/UI)</span>
-                  <div class="sa-flow-track-chain">
-                    <span class="sa-flow-chain-label">Vision chain:</span>
-                    <span class="sa-flow-chip sa-flow-chip--vision">Provider 1 (M1 &rarr; M2)</span>
-                    <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                    <span class="sa-flow-chip">Provider 2</span>
-                  </div>
-                </div>
+                <p class="sa-flow-caption">Shared daily trial quota &middot; load-rotated across free-tier models</p>
               </div>
             </div>
           </article>
@@ -211,7 +299,7 @@
               </svg>
             </div>
             <h3>Compare Mode</h3>
-            <p>Run multiple AI models side by side on the same capture to compare reasoning, formatting, and answers in parallel.</p>
+            <p>Send the same snip to multiple models at once and compare their answers side by side.</p>
           </article>
 
           <article class="sa-card sa-feature-card">
@@ -222,7 +310,7 @@
               </svg>
             </div>
             <h3>Floating Overlay &amp; Side Panel</h3>
-            <p>Read answers in a draggable in-page chat window without switching tabs, or dock conversations into Chrome&rsquo;s Side Panel.</p>
+            <p>Read answers in a draggable window right over the page, or dock the chat in Chrome&rsquo;s Side Panel for longer sessions.</p>
           </article>
 
           <article class="sa-card sa-feature-card">
@@ -231,8 +319,8 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
-            <h3>Local OCR &amp; Privacy</h3>
-            <p>Text recognition runs locally inside Chrome with no account required, and your BYOK keys stay in local extension storage.</p>
+            <h3>Extract Text &amp; Local Privacy</h3>
+            <p>Snip text out of paused videos, slides, images, or scanned PDFs and copy it straight to your clipboard locally via WebAssembly &mdash; zero AI call, zero quota used. No account required, and your BYOK keys stay in local Chrome storage.</p>
           </article>
         </div>
       </div>
@@ -242,8 +330,8 @@
       <div class="sa-container">
         <div class="sa-section-head">
           <span class="sa-section-kicker">Interactive Preview</span>
-          <h2>Try the real extension Popup &amp; Settings</h2>
-          <p>Both panels below run the actual extension UI synced in memory&mdash;toggle a provider, enable/disable models, or add a custom mode on the right to see the Popup update live.</p>
+          <h2>Try the actual extension UI</h2>
+          <p>Both panels below run the real extension popup and settings synced in memory &mdash; toggle a provider, switch models, or add a custom mode on the right to see the popup update live.</p>
         </div>
 
         <div class="sa-preview-frames">
@@ -279,11 +367,12 @@
     <section id="pricing" class="sa-section sa-section-alt">
       <div class="sa-container">
         <div class="sa-section-head">
-          <span class="sa-section-kicker">Pricing &amp; Managed Keys</span>
-          <h2>Simple access &mdash; free or pay-as-you-go</h2>
+          <span class="sa-section-kicker">Pricing</span>
+          <h2>Three ways to use it &mdash; zero subscriptions</h2>
           <p>
-            No subscriptions and no lock-in. With Managed Keys, you get a license key right after checkout, paste it
-            into the Snip &amp; Ask extension settings, and start using AI immediately without setting up your own API keys.
+            Guest Mode is a quick trial with tight daily limits. Bring Your Own Key (BYOK) is unlimited if you&rsquo;re
+            comfortable adding your own API keys. If you want to use Snip &amp; Ask regularly without setting up provider
+            accounts, grab a one-time $5 Snip &amp; Ask Key.
           </p>
         </div>
 
@@ -293,7 +382,7 @@
             <div class="sa-pricing-head">
               <div>
                 <h3>Free</h3>
-                <p class="sa-pricing-sub">Guest Mode &amp; Bring Your Own Key</p>
+                <p class="sa-pricing-sub">Guest Mode trial &amp; Bring Your Own Key (BYOK)</p>
               </div>
               <span class="sa-badge sa-badge-muted">Free forever</span>
             </div>
@@ -306,15 +395,15 @@
             <ul class="sa-feature-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                <span>Daily Guest Mode allowance to try Snip &amp; Ask right away</span>
+                <span>Daily Guest Mode trial allowance to test it right away (tightened daily limits)</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                <span>Unlimited BYOK across supported providers (Groq, Gemini, OpenAI, OpenRouter, Ollama &amp; more)</span>
+                <span>Unlimited Bring Your Own Key (BYOK) with BYOK Auto Mode across Groq, Gemini, OpenAI, OpenRouter, local Ollama &amp; more</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                <span>Local OCR, floating chat, Side Panel, and Compare Mode included</span>
+                <span>Includes offline Extract Text (local OCR), floating overlay, Side Panel, and Compare Mode</span>
               </li>
             </ul>
 
@@ -328,8 +417,8 @@
           <article class="sa-card sa-pricing-card sa-pricing-card--featured">
             <div class="sa-pricing-head">
               <div>
-                <h3>Managed Keys</h3>
-                <p class="sa-pricing-sub">Prepaid AI balance &mdash; zero API setup</p>
+                <h3>Snip &amp; Ask Key</h3>
+                <p class="sa-pricing-sub">Prepaid $5 balance &mdash; no provider setup</p>
               </div>
               <span class="sa-badge sa-badge-accent">No subscription</span>
             </div>
@@ -342,25 +431,29 @@
             <ul class="sa-feature-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                <span>Get a license key after checkout, paste it into Snip &amp; Ask settings, and start using AI immediately without creating provider accounts</span>
+                <span>One-time $5 prepaid balance &mdash; no subscription, no auto-renewal, no expiry</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                <span>Unlocks a curated set of fast and flagship vision and text models directly inside the extension&rsquo;s model selector, with the lineup updating over time</span>
+                <span>Paste the key into Popup &rarr; API Keys &rarr; Snip &amp; Ask Key and start snipping immediately</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                <span>Pay-as-you-go balance deducted by actual token usage &mdash; no auto-renewal, no expiry</span>
+                <span>Includes fast and flagship Gemini vision and text models, updated over time</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                <span>Instant license key delivery via confirmation email and billing portal</span>
+                <span>Deducted strictly by actual token usage, with your remaining balance shown in the popup</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                <span>Key delivered instantly after checkout, by email, and in your Dodo billing portal</span>
               </li>
             </ul>
 
             <div class="sa-pricing-cta">
               <button type="button" id="buyCreditKeyBtn" class="sa-btn sa-btn-primary sa-btn-full" aria-expanded="false" aria-controls="checkoutFallback">
-                Buy $5 Managed Key
+                Buy $5 Snip &amp; Ask Key
               </button>
               <div id="checkoutFallback" class="sa-checkout-fallback" role="status" hidden></div>
               <p class="sa-trust-note">
@@ -375,18 +468,46 @@
 
         </div>
 
-        <div class="sa-security-notice" role="note" aria-label="Privacy and secure routing disclosure">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-          <div>
-            <h3>Privacy &amp; Secure Routing</h3>
-            <p>
-              Managed Key requests are routed securely through the Snip &amp; Ask backend to AI providers and are never
-              stored on our servers. Your license key is kept in local extension storage and stored on the backend only
-              as a SHA-256 hash for balance and rate-limit enforcement.
-            </p>
-          </div>
+        <div class="sa-notices-grid">
+          <details class="sa-security-notice sa-notice-disclosure">
+            <summary class="sa-notice-summary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span class="sa-notice-title">Privacy &amp; Routing</span>
+              <svg class="sa-notice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="sa-notice-body">
+              <p>
+                Snip &amp; Ask Key requests are routed through the Snip &amp; Ask Cloudflare Worker to the AI provider and are
+                never logged or stored. Your key stays in local Chrome storage, and the backend only stores a SHA-256 hash
+                to track your balance and rate limits.
+              </p>
+            </div>
+          </details>
+
+          <details class="sa-security-notice sa-notice-disclosure">
+            <summary class="sa-notice-summary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s-7-4.35-9.33-8.36C.7 9.25 2.52 5 6.5 5c2.04 0 3.74 1.07 4.7 2.55L12 8.78l.8-1.23C13.76 6.07 15.46 5 17.5 5c3.98 0 5.8 4.25 3.83 7.64C19 16.65 12 21 12 21z" />
+              </svg>
+              <span class="sa-notice-title">Why I built this</span>
+              <svg class="sa-notice-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="sa-notice-body">
+              <p>
+                Snip &amp; Ask started when I watched my dad pull out his phone to search a handwritten PDF that couldn&rsquo;t
+                be copy-pasted, while I kept screenshotting and tab-switching into AI apps. I wanted something that answers
+                right on the page without forcing yet another login &mdash; so I built it completely account-free. Guest
+                Mode lets anyone try it out, BYOK stays unlimited, and the $5 Snip &amp; Ask Key covers hosted usage for
+                people who&rsquo;d rather skip API setup.
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -394,9 +515,9 @@
     <section id="policies" class="sa-section">
       <div class="sa-container">
         <div class="sa-section-head">
-          <span class="sa-section-kicker">Policies &amp; Support</span>
-          <h2>Transparent terms and direct support</h2>
-          <p>Everything you need to know about refunds, privacy, and getting help.</p>
+          <span class="sa-section-kicker">Policies</span>
+          <h2>Policies &amp; Support</h2>
+          <p>Refunds, privacy, and how to reach me.</p>
         </div>
 
         <div class="sa-legal-grid">
@@ -417,7 +538,7 @@
           <article id="terms" class="sa-card sa-legal-card">
             <h3>Terms of Service</h3>
             <p>
-              Managed Keys provide a prepaid, one-time AI usage balance for the Snip &amp; Ask Chrome extension with no
+              Snip &amp; Ask Key provides a prepaid, one-time AI usage balance for the Snip &amp; Ask Chrome extension with no
               recurring charges.
             </p>
             <p>
@@ -430,11 +551,11 @@
             <h3>Privacy Policy</h3>
             <p>
               Snip &amp; Ask requires no user account or login. Screenshots and text are processed only when you ask a
-              question; Managed Key requests are routed securely through the Snip &amp; Ask backend to AI providers and
+              question; Snip &amp; Ask Key requests are routed securely through the Snip &amp; Ask backend to AI providers and
               are never stored.
             </p>
             <p>
-              Keys stay locally in <code>chrome.storage.local</code> and are stored only as SHA-256 hashes on our
+              Keys stay locally in <code>chrome.storage.local</code> and are stored only as SHA-256 hashes on the
               Cloudflare Worker for balance and rate-limit accounting. Checkout and tax compliance are handled by Dodo
               Payments as Merchant of Record.
             </p>
@@ -448,8 +569,8 @@
           <article id="contact" class="sa-card sa-legal-card">
             <h3>Contact &amp; Support</h3>
             <p>
-              Need help activating your license key, recovering a receipt, or reporting an issue? Reach out by email or
-              join the Discord community.
+              Need help activating a key, finding a receipt, or reporting a bug? Email me directly or drop a message in
+              Discord.
             </p>
             <div class="sa-contact-links">
               <a href="mailto:saurav04042004@gmail.com" class="sa-chip-link">
@@ -493,6 +614,8 @@
   </footer>
 
   <script src="./extension-sync-data.js" defer></script>
-  <script src="./snip-and-ask.js?v=6" defer></script>
+  <script src="./preview/overlay-bundle.js" defer></script>
+  <script src="./preview/overlay-demo-adapter.js" defer></script>
+  <script src="./snip-and-ask.js?v=8" defer></script>
 </body>
 </html>

@@ -270,7 +270,36 @@
       },
       sendMessage(_tabId, msg) {
         if (msg?.action === 'START_SNIP') {
-          const message = msg.mode === 'ocr-copy'
+          const isExtract = msg.mode === 'ocr-copy';
+          const modelSelectEl = document.getElementById('modelSelect');
+          const modeSelectEl = document.getElementById('modeSelect');
+          const selectedModel = msg.model || modelSelectEl?.value || memStore.selectedModel || 'groq:auto';
+          const selectedMode = isExtract
+            ? (modeSelectEl?.value || memStore.selectedMode || 'short')
+            : (msg.mode || modeSelectEl?.value || memStore.selectedMode || 'short');
+          const selectedModelLabel = modelSelectEl?.selectedOptions?.[0]?.textContent?.trim() || selectedModel;
+          const selectedModeLabel = modeSelectEl?.selectedOptions?.[0]?.textContent?.trim() || selectedMode;
+          const windowOpacity = memStore.windowOpacity !== undefined ? Number(memStore.windowOpacity) : 100;
+
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              {
+                type: 'SA_PREVIEW_START_SNIP',
+                mode: isExtract ? 'extract' : 'snip',
+                selectedModel,
+                selectedModelLabel,
+                selectedMode,
+                selectedModeLabel,
+                windowOpacity,
+                customModes: clone(memStore.customModes || []),
+                customPrompt: memStore.customPrompt || ''
+              },
+              '*'
+            );
+            return Promise.resolve({ ok: true });
+          }
+
+          const message = isExtract
             ? 'Preview mode: in Chrome, Snip Text captures a region and copies local OCR text to your clipboard.'
             : 'Preview mode: in Chrome, Snip Screen starts screen capture on your active tab.';
           showMockToast(message);

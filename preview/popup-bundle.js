@@ -696,8 +696,8 @@ function createProviderHttpError(response, data, provider) {
 const OPENAI_COMPATIBLE_PROVIDERS = {
     snipask: {
         id: 'snipask',
-        label: 'Snip & Ask (Managed)',
-        description: '$5 prepaid Gemini pack (no Google key needed)',
+        label: 'Snip & Ask Key',
+        description: '$5 prepaid pack — no provider setup',
         prefix: 'snipask:',
         storageKey: 'snipaskKey',
         toggleId: 'providerSnipAsk',
@@ -3181,6 +3181,7 @@ Object.assign(exports, { isRestrictedPage, CONTENT_SCRIPT_FILES });
 const { getProviderConfigForModel } = __require("src/background/models/provider-registry.js");
 function getModelProvider(modelName) {
     if (!modelName || typeof modelName !== 'string') return 'groq';
+    if (isByokAutoModel(modelName)) return 'auto';
     if (modelName.startsWith('groq:')) return 'groq';
     if (modelName.startsWith('google:')) return 'google';
     if (modelName.startsWith('openai:')) return 'openai';
@@ -3261,9 +3262,42 @@ function normalizeProviderScopedModelName(modelName) {
   };
 
   __factories["src/popup/modules/model-validation.js"] = function (exports) {
-const { isGoogleModel, isOllamaModel, isOpenAIModel, isOpenRouterModel } = __require("src/background/models/model-routing.js");
+const { isByokAutoModel, isGoogleModel, isOllamaModel, isOpenAIModel, isOpenRouterModel } = __require("src/background/models/model-routing.js");
+const { DEFAULT_PROVIDERS } = __require("src/background/models/models-config.js");
+const { getAllProviderStorageMap } = __require("src/background/core/key-cleanup.js");
 const { getProviderConfigForModel } = __require("src/background/models/provider-registry.js");
+const { isValidOllamaHost } = __require("src/background/ai/providers/ollama.js");
+function hasSavedCredential(value) {
+    return typeof value === 'string' && value.trim().length > 0;
+}
+
+function hasAnyConfiguredByokProvider(storage) {
+    const storageObj = storage && typeof storage === 'object' ? storage : {};
+    const hasExplicitProviders = Boolean(storageObj.enabledProviders && typeof storageObj.enabledProviders === 'object');
+    const enabledProviders = hasExplicitProviders
+        ? { ...DEFAULT_PROVIDERS, ...storageObj.enabledProviders }
+        : null;
+    const isProviderEnabled = (providerId) => (enabledProviders ? enabledProviders[providerId] === true : true);
+    const storageMap = getAllProviderStorageMap();
+
+    return Object.entries(storageMap).some(([providerId, storageKey]) => {
+        if (!isProviderEnabled(providerId)) return false;
+        const rawValue = storageObj[storageKey];
+        if (!hasSavedCredential(rawValue)) return false;
+        if (providerId === 'ollama') {
+            return isValidOllamaHost(rawValue.trim()).valid;
+        }
+        return true;
+    });
+}
+
 function getMissingConfigMessage(model, storage) {
+    if (isByokAutoModel(model)) {
+        return hasAnyConfiguredByokProvider(storage)
+            ? null
+            : 'Please enable a provider and add an API key in Settings';
+    }
+
     const registryProvider = getProviderConfigForModel(model);
     if (registryProvider) {
         return storage[registryProvider.storageKey] ? null : `Please set ${registryProvider.label} API Key`;
@@ -4812,7 +4846,7 @@ function updateByokAutoBanner({
   if (warningText) {
     warningText.textContent = summary.hasPaidProviders
       ? 'May fall back to paid keys if earlier models fail.'
-      : 'Uses local and free-tier providers only.';
+      : "Prioritizes local and free-tier providers (check your key's billing tier).";
   }
 
   banner.classList.remove('hidden');

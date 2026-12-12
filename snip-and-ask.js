@@ -79,14 +79,14 @@ if (buyBtn && fallbackBox) {
     }
 
     const lead = document.createElement("strong");
-    lead.textContent = "Managed checkout is not live yet. ";
+    lead.textContent = "Snip & Ask Key checkout is not live yet. ";
 
     const bodyText = document.createTextNode(
       "Use Free Guest Mode or BYOK in the extension, or reach out via "
     );
 
     const emailLink = document.createElement("a");
-    emailLink.href = `mailto:${SUPPORT_EMAIL}?subject=Snip%20%26%20Ask%20Managed%20Key`;
+    emailLink.href = `mailto:${SUPPORT_EMAIL}?subject=Snip%20%26%20Ask%20Key`;
     emailLink.className = "sa-inline-link";
     emailLink.textContent = SUPPORT_EMAIL;
 
@@ -152,11 +152,17 @@ window.addEventListener("message", (event) => {
   const data = event.data;
   if (!data || typeof data !== "object") return;
 
+  window.SnipAskDemoAdapter?.handlePreviewMessage(data);
+
   if (data.type === "SA_PREVIEW_STORAGE_SYNC") {
     const targetFrame = data.senderView === "settings" ? popupFrame : settingsFrame;
     if (targetFrame?.contentWindow) {
       targetFrame.contentWindow.postMessage(data, "*");
     }
+    return;
+  }
+
+  if (data.type === "SA_PREVIEW_START_SNIP") {
     return;
   }
 
@@ -174,3 +180,65 @@ window.addEventListener("message", (event) => {
     }
   }
 });
+
+// Auto Mode Segmented Toggle (BYOK Auto | Guest Auto)
+(function initAutoModeTabs() {
+  const tablist = document.querySelector('.sa-segmented-toggle[role="tablist"]');
+  if (!tablist) return;
+
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"][data-auto-mode]'));
+  const descriptions = Array.from(document.querySelectorAll('[data-auto-desc]'));
+  const panels = Array.from(document.querySelectorAll('[data-auto-panel]'));
+  if (tabs.length === 0) return;
+
+  function activateMode(mode) {
+    for (const tab of tabs) {
+      const isSelected = tab.dataset.autoMode === mode;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+    }
+
+    for (const desc of descriptions) {
+      desc.hidden = desc.dataset.autoDesc !== mode;
+    }
+
+    for (const panel of panels) {
+      const isMatch = panel.dataset.autoPanel === mode;
+      panel.hidden = !isMatch;
+      if (isMatch) {
+        panel.setAttribute("tabindex", "0");
+      } else {
+        panel.removeAttribute("tabindex");
+      }
+    }
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      activateMode(tab.dataset.autoMode);
+    });
+
+    tab.addEventListener("keydown", (event) => {
+      const idx = tabs.indexOf(tab);
+      if (idx === -1) return;
+
+      let nextIdx = -1;
+      if (event.key === "ArrowRight") {
+        nextIdx = (idx + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIdx = 0;
+      } else if (event.key === "End") {
+        nextIdx = tabs.length - 1;
+      }
+
+      if (nextIdx !== -1) {
+        event.preventDefault();
+        const nextTab = tabs[nextIdx];
+        activateMode(nextTab.dataset.autoMode);
+        nextTab.focus();
+      }
+    });
+  }
+})();
