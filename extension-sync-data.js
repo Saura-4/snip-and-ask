@@ -5,7 +5,6 @@ window.SNIP_ASK_EXTENSION_DATA = {
     {
       "id": "snipask",
       "label": "Snip & Ask Key",
-      "description": "$5 prepaid pack — no provider setup",
       "beta": false,
       "defaultEnabled": false,
       "logoPath": "./assets/logos/snipask/snipask.svg",
@@ -96,7 +95,6 @@ window.SNIP_ASK_EXTENSION_DATA = {
     {
       "id": "deepseek",
       "label": "DeepSeek",
-      "description": "V4.1 Flash, 1M context",
       "beta": true,
       "defaultEnabled": false,
       "logoPath": "./assets/logos/deepseek/deepseek-color.svg",
@@ -112,7 +110,6 @@ window.SNIP_ASK_EXTENSION_DATA = {
     {
       "id": "cerebras",
       "label": "Cerebras",
-      "description": "Very fast inference",
       "beta": true,
       "defaultEnabled": false,
       "logoPath": "./assets/logos/cerebras/cerebras-color.svg",
@@ -128,7 +125,6 @@ window.SNIP_ASK_EXTENSION_DATA = {
     {
       "id": "zai",
       "label": "Z.AI (GLM)",
-      "description": "GLM 5.3 series",
       "beta": false,
       "defaultEnabled": false,
       "logoPath": "./assets/logos/zai/zai.svg",
@@ -144,7 +140,6 @@ window.SNIP_ASK_EXTENSION_DATA = {
     {
       "id": "moonshot",
       "label": "Kimi (Moonshot)",
-      "description": "Kimi K3.1 Pro, 1M context",
       "beta": true,
       "defaultEnabled": false,
       "logoPath": "./assets/logos/moonshot/kimi-color.svg",
@@ -160,7 +155,6 @@ window.SNIP_ASK_EXTENSION_DATA = {
     {
       "id": "meta",
       "label": "Meta (Model API)",
-      "description": "Muse Spark & Muse Wonder",
       "beta": true,
       "defaultEnabled": false,
       "logoPath": "./assets/logos/meta/meta-color.svg",
@@ -222,7 +216,7 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "openai/gpt-oss-20b",
-        "name": "GPT OSS 20B (Fast)",
+        "name": "GPT OSS 20B",
         "supportsVision": false
       },
       {
@@ -232,12 +226,12 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "qwen/qwen3.8-27b",
-        "name": "Qwen 3.8 27B (Vision)",
+        "name": "Qwen 3.8 27B",
         "supportsVision": true
       },
       {
         "value": "meta-models/muse-spark-open",
-        "name": "Muse Spark Open (Vision)",
+        "name": "Muse Spark Open",
         "byokOnly": true,
         "supportsVision": true
       },
@@ -255,7 +249,7 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "llama-3.1-8b-instant",
-        "name": "Llama 3.1 8B (Instant)",
+        "name": "Llama 3.1 8B",
         "byokOnly": true,
         "supportsVision": false
       },
@@ -268,42 +262,42 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "google": [
       {
         "value": "gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen (Vision)",
+        "name": "Gemini 4 Hydrogen",
         "supportsVision": true
       },
       {
         "value": "gemini-4-neon",
-        "name": "Gemini 4 Neon (Vision)",
+        "name": "Gemini 4 Neon",
         "supportsVision": true
       },
       {
         "value": "gemini-4-carbon",
-        "name": "Gemini 4 Carbon (Vision)",
+        "name": "Gemini 4 Carbon",
         "supportsVision": true
       },
       {
         "value": "gemini-3.8-flash",
-        "name": "Gemini 3.8 Flash (Vision)",
+        "name": "Gemini 3.8 Flash",
         "supportsVision": true
       },
       {
         "value": "gemini-3.5-flash-lite",
-        "name": "Gemini 3.5 Flash Lite (Vision)",
+        "name": "Gemini 3.5 Flash Lite",
         "supportsVision": true
       },
       {
         "value": "gemini-3.1-pro-preview",
-        "name": "Gemini 3.1 Pro (Vision)",
+        "name": "Gemini 3.1 Pro",
         "supportsVision": true
       },
       {
         "value": "gemini-3.1-flash-lite-preview",
-        "name": "Gemini 3.1 Flash Lite (Vision)",
+        "name": "Gemini 3.1 Flash Lite",
         "supportsVision": true
       },
       {
         "value": "gemma-3-27b-it",
-        "name": "Gemma 3 27B (Vision)",
+        "name": "Gemma 3 27B",
         "supportsVision": true
       },
       {
@@ -315,37 +309,37 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "openai": [
       {
         "value": "openai:gpt-6.2-astra",
-        "name": "GPT-6.2 Astra (Vision)",
+        "name": "GPT-6.2 Astra",
         "supportsVision": true
       },
       {
         "value": "openai:gpt-6.2-sol",
-        "name": "GPT-6.2 Sol (Vision)",
+        "name": "GPT-6.2 Sol",
         "supportsVision": true
       },
       {
         "value": "openai:gpt-6.1-terra",
-        "name": "GPT-6.1 Terra (Vision)",
+        "name": "GPT-6.1 Terra",
         "supportsVision": true
       },
       {
         "value": "openai:gpt-6-luna",
-        "name": "GPT-6 Luna (Vision)",
+        "name": "GPT-6 Luna",
         "supportsVision": true
       },
       {
         "value": "openai:gpt-5.4",
-        "name": "GPT-5.4 (Vision)",
+        "name": "GPT-5.4",
         "supportsVision": true
       },
       {
         "value": "openai:gpt-5.4-mini",
-        "name": "GPT-5.4 Mini (Vision)",
+        "name": "GPT-5.4 Mini",
         "supportsVision": true
       },
       {
         "value": "openai:gpt-5.2",
-        "name": "GPT-5.2 (Vision)",
+        "name": "GPT-5.2",
         "supportsVision": true
       },
       {
@@ -362,17 +356,17 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "openrouter:google/gemma-4-31b-it:free",
-        "name": "Gemma 4 31B (Free, Vision)",
+        "name": "Gemma 4 31B (Free)",
         "supportsVision": true
       },
       {
         "value": "openrouter:google/gemma-4-26b-a4b-it:free",
-        "name": "Gemma 4 26B (Free, Vision)",
+        "name": "Gemma 4 26B (Free)",
         "supportsVision": true
       },
       {
         "value": "openrouter:nvidia/nemotron-3.5-super-vl:free",
-        "name": "Nemotron 3.5 Super VL (Free, Vision)",
+        "name": "Nemotron 3.5 Super VL (Free)",
         "supportsVision": true
       },
       {
@@ -392,7 +386,7 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "openrouter:openai/gpt-oss-20b:free",
-        "name": "GPT OSS 20B (Free, Fast)",
+        "name": "GPT OSS 20B (Free)",
         "supportsVision": false
       },
       {
@@ -409,22 +403,22 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "ollama": [
       {
         "value": "ollama:gemma4",
-        "name": "Gemma 4 (Vision)",
+        "name": "Gemma 4",
         "supportsVision": true
       },
       {
         "value": "ollama:qwen3.5",
-        "name": "Qwen 3.5 (Vision)",
+        "name": "Qwen 3.5",
         "supportsVision": true
       },
       {
         "value": "ollama:llama4",
-        "name": "Llama 4 (Vision)",
+        "name": "Llama 4",
         "supportsVision": true
       },
       {
         "value": "ollama:qwen3-vl",
-        "name": "Qwen 3 VL (Vision)",
+        "name": "Qwen 3 VL",
         "supportsVision": true
       },
       {
@@ -444,7 +438,7 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "ollama:llava",
-        "name": "LLaVA (Vision)",
+        "name": "LLaVA",
         "supportsVision": true
       },
       {
@@ -456,19 +450,19 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "snipask": [
       {
         "value": "snipask:gemini-3.5-flash-lite",
-        "name": "Gemini 3.5 Flash Lite (Fast) (Vision)",
+        "name": "Gemini 3.5 Flash Lite",
         "supportsVision": true
       },
       {
         "value": "snipask:gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen (Smart) (Vision)",
+        "name": "Gemini 4 Hydrogen",
         "supportsVision": true
       }
     ],
     "deepseek": [
       {
         "value": "deepseek:deepseek-flash",
-        "name": "DeepSeek V4.1 Flash (Vision)",
+        "name": "DeepSeek V4.1 Flash",
         "supportsVision": true
       },
       {
@@ -497,7 +491,7 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "zai": [
       {
         "value": "zai:glm-5.4",
-        "name": "GLM 5.4 (Vision)",
+        "name": "GLM 5.4",
         "supportsVision": true
       },
       {
@@ -507,12 +501,12 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "zai:glm-5.3-flash",
-        "name": "GLM 5.3 Flash (Vision)",
+        "name": "GLM 5.3 Flash",
         "supportsVision": true
       },
       {
         "value": "zai:glm-5v-turbo",
-        "name": "GLM 5V Turbo (Vision)",
+        "name": "GLM 5V Turbo",
         "supportsVision": true
       },
       {
@@ -522,12 +516,12 @@ window.SNIP_ASK_EXTENSION_DATA = {
       },
       {
         "value": "zai:glm-4.6v",
-        "name": "GLM 4.6V (Vision)",
+        "name": "GLM 4.6V",
         "supportsVision": true
       },
       {
         "value": "zai:glm-4.6v-flash",
-        "name": "GLM 4.6V Flash (Free) (Vision)",
+        "name": "GLM 4.6V Flash (Free)",
         "supportsVision": true
       },
       {
@@ -539,22 +533,22 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "moonshot": [
       {
         "value": "moonshot:kimi-k3.1-pro",
-        "name": "Kimi K3.1 Pro (Vision)",
+        "name": "Kimi K3.1 Pro",
         "supportsVision": true
       },
       {
         "value": "moonshot:kimi-k3.1-pro-highspeed",
-        "name": "Kimi K3.1 Pro Highspeed (Vision)",
+        "name": "Kimi K3.1 Pro Highspeed",
         "supportsVision": true
       },
       {
         "value": "moonshot:kimi-k3",
-        "name": "Kimi K3 (Vision)",
+        "name": "Kimi K3",
         "supportsVision": true
       },
       {
         "value": "moonshot:kimi-k2.7-code",
-        "name": "Kimi K2.7 Code (Vision)",
+        "name": "Kimi K2.7 Code",
         "supportsVision": true
       },
       {
@@ -566,22 +560,22 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "meta": [
       {
         "value": "meta:muse-spark-1.3",
-        "name": "Muse Spark 1.3 (Vision)",
+        "name": "Muse Spark 1.3",
         "supportsVision": true
       },
       {
         "value": "meta:muse-wonder",
-        "name": "Muse Wonder (Vision)",
+        "name": "Muse Wonder",
         "supportsVision": true
       },
       {
         "value": "meta:muse-spark-1.2",
-        "name": "Muse Spark 1.2 (Vision)",
+        "name": "Muse Spark 1.2",
         "supportsVision": true
       },
       {
         "value": "meta:muse-spark-1.1",
-        "name": "Muse Spark 1.1 (Vision)",
+        "name": "Muse Spark 1.1",
         "supportsVision": true
       },
       {
@@ -804,12 +798,12 @@ window.SNIP_ASK_EXTENSION_DATA = {
     "snipask": [
       {
         "value": "snipask:gemini-3.5-flash-lite",
-        "name": "Gemini 3.5 Flash Lite (Fast)",
+        "name": "Gemini 3.5 Flash Lite",
         "supportsVision": true
       },
       {
         "value": "snipask:gemini-4-hydrogen",
-        "name": "Gemini 4 Hydrogen (Smart)",
+        "name": "Gemini 4 Hydrogen",
         "supportsVision": true
       }
     ],
