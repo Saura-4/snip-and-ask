@@ -635,6 +635,24 @@
     background: var(--sa-surface-field);
   }
 
+  .sa-walkthrough-frame {
+    margin: 0;
+    max-inline-size: 920px;
+    background: var(--sa-surface-panel);
+    border: 1px solid var(--sa-border-default);
+    border-radius: var(--sa-radius-2xl);
+    overflow: hidden;
+    box-shadow: var(--sa-shadow-lg);
+  }
+
+  .sa-walkthrough-frame video {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1544 / 1012;
+    background: var(--sa-surface-field);
+  }
+
   /* Provider Logo Strip */
   .sa-providers-strip {
     padding-block: 1.5rem;
