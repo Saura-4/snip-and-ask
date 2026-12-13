@@ -3554,11 +3554,14 @@ const WindowManager = {
             if (!ui.container) return;
 
             if (index === 0) {
-                // Main window: use saved position or default to top-right
+                // Main window: use saved position or default to centered
                 if (!ui.hasSavedPosition) {
-                    ui.container.style.right = `${reservedRight}px`;
-                    ui.container.style.left = 'auto';
-                    ui.container.style.top = '50px';
+                    const availableWidth = reservedRight > 50 ? Math.max(360, window.innerWidth - reservedRight) : window.innerWidth;
+                    const defaultWidth = Math.min(ui.container.offsetWidth || 420, Math.round(window.innerWidth * 0.9));
+                    const defaultHeight = Math.min(ui.container.offsetHeight || 460, Math.round(window.innerHeight * 0.9));
+                    ui.container.style.top = Math.max(20, Math.round((window.innerHeight - defaultHeight) / 2)) + 'px';
+                    ui.container.style.left = Math.max(20, Math.round((availableWidth - defaultWidth) / 2)) + 'px';
+                    ui.container.style.right = 'auto';
                 }
             } else {
                 // Compare windows: spawn to the LEFT of existing windows
@@ -4412,7 +4415,7 @@ class FloatingChatUI {
         this.container.className = "chat-container";
         this.container.style.cssText = `
             position: fixed; 
-            width: 480px; height: 580px;
+            width: 420px; height: 460px;
             background: var(--sa-surface-base);
             color: var(--sa-text-primary);
             color-scheme: dark;
@@ -5266,8 +5269,8 @@ class FloatingChatUI {
         } else {
             this.host.style.cssText = 'all: initial; position: fixed; z-index: 2147483647; top: 0; left: 0;';
             this.container.style.position = 'fixed';
-            this.container.style.width = '480px';
-            this.container.style.height = '580px';
+            this.container.style.width = '420px';
+            this.container.style.height = '460px';
             this.container.style.minWidth = '320px';
             this.container.style.minHeight = '280px';
             this.container.style.maxWidth = '90vw';
@@ -6624,9 +6627,11 @@ class FloatingChatUI {
                 if (s.height) this.container.style.height = s.height + "px";
             } else {
                 this.hasSavedPosition = false;
-                this.container.style.top = "50px";
-                this.container.style.right = "50px";
-                this.container.style.left = "auto";
+                const defaultWidth = Math.min(this.container.offsetWidth || 420, Math.round(window.innerWidth * 0.9));
+                const defaultHeight = Math.min(this.container.offsetHeight || 460, Math.round(window.innerHeight * 0.9));
+                this.container.style.top = Math.max(20, Math.round((window.innerHeight - defaultHeight) / 2)) + "px";
+                this.container.style.left = Math.max(20, Math.round((window.innerWidth - defaultWidth) / 2)) + "px";
+                this.container.style.right = "auto";
             }
         });
     }
