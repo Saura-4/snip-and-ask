@@ -10,6 +10,20 @@ if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
 }
 
+// Replay self-snipping Hero animation
+const heroSnipSection = document.getElementById("heroSnipSection");
+const replayHeroSnipBtn = document.getElementById("replayHeroSnip");
+if (heroSnipSection && replayHeroSnipBtn) {
+  replayHeroSnipBtn.addEventListener("click", () => {
+    heroSnipSection.classList.remove("is-animated");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        heroSnipSection.classList.add("is-animated");
+      });
+    });
+  });
+}
+
 // Mobile nav toggle
 const menuBtn = document.getElementById("saMenuBtn");
 const nav = document.getElementById("saNav");

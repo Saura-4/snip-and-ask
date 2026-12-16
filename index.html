@@ -20,7 +20,10 @@
   <link rel="icon" type="image/svg+xml" href="./assets/logos/snipask/snipask.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/icon-32.png" />
   <link rel="icon" type="image/png" sizes="128x128" href="./assets/icons/icon-128.png" />
-  <link rel="stylesheet" href="./snip-and-ask.css?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="./snip-and-ask.css?v=7" />
 </head>
 <body>
 
@@ -62,80 +65,157 @@
 
   <main id="main" tabindex="-1">
 
-    <section class="sa-hero">
-      <div class="sa-container sa-hero-grid">
-        <div>
-          <p class="sa-eyebrow">Chrome Extension &middot; Open Source</p>
-          <h1>Snip anything on screen. Ask AI <span class="sa-hero-accent">on the page.</span></h1>
-          <p class="sa-hero-desc">
-            Drag over any code block, diagram, PDF, or video frame in Chrome to ask AI or extract text right on the
-            page &mdash; no tab switching, no accounts, and no login walls. Try Guest Mode, plug in your own API keys
-            (BYOK), or grab a one-time $5 Snip &amp; Ask Key.
-          </p>
+    <section class="sa-hero is-animated" id="heroSnipSection">
+      <img src="./assets/hero-bg.png" alt="" class="hero-bg-img" aria-hidden="true" />
+      <div class="hero-bg-fade" aria-hidden="true"></div>
+
+      <div class="hero-stage">
+        <div class="hero-left">
+          <div class="hero-snip-target">
+            <h1>Snip your screen.<br />Ask AI on the page.</h1>
+            <div class="snip-box" aria-hidden="true"></div>
+            <svg class="snip-crosshair" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 1v18M1 10h18" stroke="#090909" stroke-width="3" stroke-linecap="square" />
+              <path d="M10 1.5v17M1.5 10h17" stroke="#ffffff" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </div>
+
           <div class="sa-hero-actions">
             <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn-primary">
-              <svg viewBox="0 0 128 128" aria-hidden="true">
-                <defs>
-                  <mask id="heroPivotCutout">
-                    <rect width="128" height="128" fill="#ffffff" />
-                    <circle cx="64" cy="80" r="3.6" fill="#000000" />
-                  </mask>
-                </defs>
-                <g fill="currentColor" mask="url(#heroPivotCutout)">
-                  <path d="M 28,20 C 29,34 36,48 56,82 L 66,73 L 28,20 Z" />
-                  <path fill-rule="evenodd" d="M 62,84 L 72,77 C 77,85 80,91 86,93 A 17.5,17.5 0 1,1 78.5,109 C 78.5,102 74,94 62,84 Z M 95,99 A 10,10 0 1,0 95,119 A 10,10 0 1,0 95,99 Z" />
-                  <path fill-rule="evenodd" d="M 66,84 L 56,77 C 51,85 48,91 42,93 A 17.5,17.5 0 1,0 49.5,109 C 49.5,102 54,94 66,84 Z M 33,99 A 10,10 0 1,0 33,119 A 10,10 0 1,0 33,99 Z" />
-                  <path d="M 105,1 L 64,50 L 77,50 L 56,77 L 66,84 L 101,38 L 87,38 Z" />
-                </g>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#090909" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="4" />
+                <line x1="21.17" y1="8" x2="12" y2="8" />
+                <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+                <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
               </svg>
-              Install on Chrome Web Store
-            </a>
-            <a href="#pricing" class="sa-btn sa-btn-secondary">
-              Get Snip &amp; Ask Key ($5)
+              Install on Chrome
             </a>
             <a href="https://github.com/Saura-4/Snip-Ask-Chrome-Extension" target="_blank" rel="noopener noreferrer" class="sa-link-pill">
               GitHub
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
             </a>
-            <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener noreferrer" class="sa-link-pill">
-              Discord
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
-            </a>
-          </div>
-          <div class="sa-hero-meta">
-            <span class="sa-hero-meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-              No login or account
-            </span>
-            <span class="sa-hero-meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-              Guest Mode, BYOK, or Snip &amp; Ask Key
-            </span>
-            <span class="sa-hero-meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-              One-time $5 pack, no subscription
-            </span>
           </div>
         </div>
 
-        <figure class="sa-hero-media">
-          <div class="sa-window-bar" aria-hidden="true">
-            <span class="sa-window-dots"><span></span><span></span><span></span></span>
-            <span class="sa-window-title">Snip &amp; Ask in Chrome</span>
+        <div class="hero-thinking-pill" aria-hidden="true">
+          <div class="hero-thinking-content">
+            <div class="hero-thinking-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="hero-thinking-text">Thinking...</span>
           </div>
-          <video
-            autoplay
-            loop
-            muted
-            playsinline
-            width="1544"
-            height="1012"
-            aria-hidden="true"
-          >
-            <source src="./assets/snip_and_ask_video_and_gif/snip_and_ask_video.mp4" type="video/mp4" />
-          </video>
-          <figcaption class="visually-hidden">Walkthrough video showing Snip &amp; Ask capturing a region on screen and answering inline inside Chrome.</figcaption>
-        </figure>
+          <span class="hero-thinking-cancel">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M3.25 3.25 8.75 8.75M8.75 3.25 3.25 8.75" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="hero-overlay-card">
+          <div class="hero-overlay-header">
+            <div class="hero-overlay-title">
+              <img src="./assets/logos/snipask/snipask.svg" alt="" width="18" height="18" class="hero-overlay-brand" aria-hidden="true" />
+              <span class="hero-overlay-select hero-overlay-select--model" aria-hidden="true">
+                <span class="hero-overlay-select-label">Auto</span>
+                <svg viewBox="0 0 12 12"><path d="M3 4.75 6 7.75l3-3" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span class="hero-overlay-select hero-overlay-select--mode" aria-hidden="true">
+                <span class="hero-overlay-select-label">Default</span>
+                <svg viewBox="0 0 12 12"><path d="M3 4.75 6 7.75l3-3" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </div>
+            <div class="hero-overlay-actions">
+              <span class="hero-overlay-action" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 128 128">
+                  <defs>
+                    <mask id="heroOverlaySnipCutout">
+                      <rect width="128" height="128" fill="#ffffff" />
+                      <circle cx="64" cy="80" r="3.6" fill="#000000" />
+                    </mask>
+                  </defs>
+                  <g fill="currentColor" stroke="none" mask="url(#heroOverlaySnipCutout)">
+                    <path d="M 28,20 C 29,34 36,48 56,82 L 66,73 L 28,20 Z" />
+                    <path fill-rule="evenodd" d="M 62,84 L 72,77 C 77,85 80,91 86,93 A 17.5,17.5 0 1,1 78.5,109 C 78.5,102 74,94 62,84 Z M 95,99 A 10,10 0 1,0 95,119 A 10,10 0 1,0 95,99 Z" />
+                    <path fill-rule="evenodd" d="M 66,84 L 56,77 C 51,85 48,91 42,93 A 17.5,17.5 0 1,0 49.5,109 C 49.5,102 54,94 66,84 Z M 33,99 A 10,10 0 1,0 33,119 A 10,10 0 1,0 33,99 Z" />
+                    <path d="M 105,1 L 64,50 L 77,50 L 56,77 L 66,84 L 101,38 L 87,38 Z" />
+                  </g>
+                </svg>
+              </span>
+              <span class="hero-overlay-action" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M15 4v16" />
+                </svg>
+              </span>
+              <span class="hero-overlay-action" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                </svg>
+              </span>
+              <span class="hero-overlay-action" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </span>
+              <span class="hero-overlay-action" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </span>
+              <button type="button" id="replayHeroSnip" class="hero-overlay-action" aria-label="Replay snip animation" title="Replay snip animation">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-overlay-body">
+            <div class="hero-overlay-snippet">
+              <em class="hero-overlay-snippet-label">(Snippet)</em>
+              <span class="hero-overlay-snippet-text">Snip your screen. Ask AI on the page.</span>
+            </div>
+
+            <div class="hero-overlay-assistant">
+              <div class="hero-overlay-meta">
+                <span class="hero-overlay-meta-dot" aria-hidden="true"></span>
+                <span class="hero-overlay-meta-text">Auto &middot; Demo &middot; No API call</span>
+              </div>
+              <p class="hero-overlay-answer">
+                Drag over any webpage, PDF, diagram, or video frame in Chrome to ask AI or extract text instantly&mdash;no tab switching, no login walls.
+              </p>
+              <div class="hero-overlay-msg-actions" aria-hidden="true">
+                <span class="hero-overlay-msg-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </span>
+                <span class="hero-overlay-msg-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10" />
+                    <polyline points="1 20 1 14 7 14" />
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-overlay-footer" aria-hidden="true">
+            <div class="hero-overlay-input-shell">
+              <span class="hero-overlay-placeholder">Ask about this answer...</span>
+              <span class="hero-overlay-send">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 12.5V3.75M4.5 7.25 8 3.75l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -222,10 +302,14 @@
                     <span class="sa-flow-track-cond">High OCR confidence (Text chain)</span>
                     <div class="sa-flow-track-chain">
                       <span class="sa-flow-chip sa-flow-chip--text">Ollama (Local)</span>
-                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                      <span class="sa-flow-chip sa-flow-chip--text">Free-tier BYOK</span>
-                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                      <span class="sa-flow-chip">Paid BYOK / Snip &amp; Ask Key</span>
+                      <span class="sa-flow-step">
+                        <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                        <span class="sa-flow-chip sa-flow-chip--text">Free-tier BYOK</span>
+                      </span>
+                      <span class="sa-flow-step">
+                        <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                        <span class="sa-flow-chip">Paid BYOK / Snip &amp; Ask Key</span>
+                      </span>
                     </div>
                   </div>
 
@@ -233,10 +317,14 @@
                     <span class="sa-flow-track-cond">Low OCR confidence &mdash; diagrams/UI (Vision chain)</span>
                     <div class="sa-flow-track-chain">
                       <span class="sa-flow-chip sa-flow-chip--vision">Local / Free Vision</span>
-                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                      <span class="sa-flow-chip">Paid Vision</span>
-                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                      <span class="sa-flow-chip">OCR fallback</span>
+                      <span class="sa-flow-step">
+                        <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                        <span class="sa-flow-chip">Paid Vision</span>
+                      </span>
+                      <span class="sa-flow-step">
+                        <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                        <span class="sa-flow-chip">OCR fallback</span>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -269,8 +357,10 @@
                     <span class="sa-flow-track-cond">High OCR confidence (Text chain)</span>
                     <div class="sa-flow-track-chain">
                       <span class="sa-flow-chip sa-flow-chip--text">Rotated Text Models</span>
-                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                      <span class="sa-flow-chip">Vision fallback</span>
+                      <span class="sa-flow-step">
+                        <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                        <span class="sa-flow-chip">Vision fallback</span>
+                      </span>
                     </div>
                   </div>
 
@@ -278,8 +368,10 @@
                     <span class="sa-flow-track-cond">Low OCR confidence &mdash; diagrams/UI (Vision chain)</span>
                     <div class="sa-flow-track-chain">
                       <span class="sa-flow-chip sa-flow-chip--vision">Rotated Vision Models</span>
-                      <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                      <span class="sa-flow-chip">Backup Provider</span>
+                      <span class="sa-flow-step">
+                        <svg class="sa-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                        <span class="sa-flow-chip">Backup Provider</span>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -377,9 +469,16 @@
             <span class="sa-window-dots"><span></span><span></span><span></span></span>
             <span class="sa-window-title">Snip &amp; Ask &middot; Walkthrough</span>
           </div>
-          <video controls playsinline preload="metadata" width="1544" height="1012">
-            <source src="./assets/snip_and_ask_video_and_gif/snip_and_ask_video.mp4" type="video/mp4" />
-          </video>
+          <video
+            src="./assets/snip_and_ask_video_and_gif/snip_and_ask_walkthrough.mp4"
+            poster="./assets/snip_and_ask_video_and_gif/snip_and_ask_poster.png"
+            controls
+            playsinline
+            preload="metadata"
+            loading="lazy"
+            width="1920"
+            height="1080"
+          ></video>
         </figure>
       </div>
     </section>
@@ -635,7 +734,7 @@
   <script src="./extension-sync-data.js" defer></script>
   <script src="./preview/overlay-bundle.js" defer></script>
   <script src="./preview/overlay-demo-adapter.js" defer></script>
-  <script src="./snip-and-ask.js?v=8" defer></script>
+  <script src="./snip-and-ask.js?v=9" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd5d0f1ac9904f50ab1c03197092ae75"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
