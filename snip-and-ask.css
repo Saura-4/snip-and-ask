@@ -630,7 +630,7 @@
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 1544 / 1012;
+    aspect-ratio: 900 / 744;
     object-fit: cover;
     background: var(--sa-surface-field);
   }
@@ -649,7 +649,8 @@
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 1544 / 1012;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     background: var(--sa-surface-field);
   }
 
